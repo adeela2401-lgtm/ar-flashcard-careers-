@@ -1,115 +1,273 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>AR Flashcard: عالم المهن</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Flashcard - Careers</title>
+
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
   <style>
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, sans-serif; background:#f3f7fb; color:#243247; }
-    header { padding:14px 16px; background:#e4f2ff; text-align:center; }
-    h1 { margin:0; font-size:1.35rem; }
-    .sub { margin-top:4px; font-size:.95rem; }
-    #ar-container { width:100%; height:55vh; min-height:320px; background:#172333; position:relative; }
-    a-scene { width:100%; height:100%; }
-    .panel { padding:14px; max-width:650px; margin:auto; }
-    .card { background:white; border-radius:16px; padding:14px; box-shadow:0 2px 12px #23334a18; }
-    .arabic { font-size:2rem; font-weight:700; direction:rtl; text-align:center; margin:6px 0; }
-    .malay { text-align:center; font-size:1.15rem; font-weight:650; }
-    .actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
-    button { border:0; border-radius:12px; padding:12px 10px; font-size:1rem; font-weight:650; background:#dceeff; color:#173b61; }
-    button.primary { background:#2676bb; color:white; }
-    #status { text-align:center; padding:8px; font-size:.95rem; }
-    #quiz { margin-top:12px; }
-    #choices { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
-    #feedback { min-height:1.5em; font-weight:700; text-align:center; margin-top:8px; }
-    .note { color:#5d6a7c; font-size:.85rem; line-height:1.45; margin-top:10px; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f7f2;
+      color: #244b3a;
+      text-align: center;
+    }
+    header {
+      background: #477d61;
+      color: white;
+      padding: 16px 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 23px; }
+    .subtitle { font-size: 14px; }
+    main { padding: 14px; max-width: 600px; margin: auto; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin: 5px;
+      font-size: 16px;
+      background: #477d61;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .5; }
+    #startBtn { background: #df9b38; }
+    #stopBtn { background: #777; }
+    #status {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    #camera {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #222;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    #thai { font-size: 25px; font-weight: bold; }
+    #arabic {
+      font-size: 34px;
+      direction: rtl;
+      margin: 12px 0;
+      color: #477d61;
+    }
+    #malay { font-size: 19px; }
+    .small { font-size: 13px; color: #666; }
+    #quizArea { margin-top: 20px; }
+    #question { font-size: 21px; font-weight: bold; }
+    .choice {
+      display: block;
+      width: 100%;
+      background: #e5efe8;
+      color: #244b3a;
+      border: 1px solid #b8d2c0;
+    }
+    #feedback { font-weight: bold; min-height: 25px; }
+    footer { font-size: 12px; padding: 18px; color: #777; }
   </style>
 </head>
+
 <body>
   <header>
-    <h1>عَالَمُ الْمِهَنِ</h1>
-    <div class="sub">เกม AR Flashcard โลกแห่งอาชีพ</div>
+    <h1>🎓 AR Flashcard: Careers</h1>
+    <div class="subtitle">เรียนรู้คำศัพท์อาชีพ ภาษาอาหรับและภาษามลายู</div>
   </header>
 
-  <div id="ar-container">
-    <a-scene
-      mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiLoading: no; uiScanning: no; uiError: no;"
-      embedded
-      color-space="sRGB"
-      renderer="colorManagement: true, physicallyCorrectLights"
-      vr-mode-ui="enabled: false"
-      device-orientation-permission-ui="enabled: false">
-      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-      <a-entity mindar-image-target="targetIndex: 0">
-        <a-plane position="0 0 0.02" width="1.15" height="0.72" color="#fff4dc" opacity="0.94"></a-plane>
-        <a-text value="👩🏻‍🏫" position="0 0.20 0.04" align="center" width="3" color="#243247"></a-text>
-        <a-text value="مُعَلِّمٌ" position="0 -0.02 0.04" align="center" width="2.6" color="#172333"></a-text>
-        <a-text value="GURU" position="0 -0.22 0.04" align="center" width="2" color="#245b91"></a-text>
-      </a-entity>
-    </a-scene>
-  </div>
-  <div id="status">กำลังเปิดกล้อง… หากมีข้อความขออนุญาต ให้เลือก Allow / อนุญาต</div>
+  <main>
+    <p>กดเริ่มสแกน แล้วนำกล้องไปส่องบัตรภาพอาชีพ</p>
 
-  <main class="panel">
-    <section class="card">
-      <div style="text-align:center;font-weight:700">คำศัพท์อาชีพ: ครู</div>
-      <div class="arabic">مُعَلِّمٌ</div>
-      <div class="malay">Guru</div>
-      <div class="actions">
-        <button onclick="speak('مُعَلِّمٌ','ar-SA')">🔊 ฟังภาษาอาหรับ</button>
-        <button onclick="speak('Guru','ms-MY')">🔊 ฟังภาษามลายู</button>
-      </div>
-    </section>
+    <button id="startBtn">📷 เริ่มสแกน</button>
+    <button id="stopBtn">หยุดสแกน</button>
 
-    <section class="card" id="quiz">
-      <div style="font-weight:750">🎮 เกมทายอาชีพ</div>
-      <div style="margin-top:6px">مَنْ يَعْمَلُ فِي الْمَدْرَسَةِ؟<br>ใครทำงานในโรงเรียน?</div>
-      <div id="choices">
-        <button onclick="answer(false)">طَبِيبٌ — Doktor</button>
-        <button onclick="answer(true)">مُعَلِّمٌ — Guru</button>
-        <button onclick="answer(false)">طَيَّارٌ — Juruterbang</button>
-      </div>
-      <div id="feedback" aria-live="polite"></div>
-      <div class="note">ต้นแบบนี้เชื่อมกับบัตรภาพ 1 ใบ (targetIndex 0) ก่อน เมื่อทดสอบผ่านแล้วจึงเพิ่มบัตรอาชีพที่เหลืออีก 19 ใบ</div>
-    </section>
+    <div id="status">สถานะ: พร้อมเริ่มใช้งาน</div>
+
+    <div id="camera">
+      <a-scene
+        mindar-image="imageTargetSrc: ./targets.mind; autoStart: false;"
+        embedded
+        color-space="sRGB"
+        renderer="colorManagement: true, physicallyCorrectLights"
+        vr-mode-ui="enabled: false"
+        device-orientation-permission-ui="enabled: false">
+
+        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+        <a-entity mindar-image-target="targetIndex: 0"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 1"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 2"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 3"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 4"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 5"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 6"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 7"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 8"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 9"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 10"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 11"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 12"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 13"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 14"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 15"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 16"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 17"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 18"></a-entity>
+        <a-entity mindar-image-target="targetIndex: 19"></a-entity>
+
+      </a-scene>
+    </div>
+
+    <div class="card">
+      <div class="small">คำศัพท์ที่ตรวจพบ</div>
+      <div id="thai">ยังไม่พบบัตรภาพ</div>
+      <div id="arabic">—</div>
+      <div id="malay">—</div>
+      <button onclick="speakArabic()">🔊 ฟังภาษาอาหรับ</button>
+      <button onclick="speakMalay()">🔊 ฟังภาษามลายู</button>
+    </div>
+
+    <div class="card" id="quizArea">
+      <h2>🎮 เกมทายคำศัพท์อาชีพ</h2>
+      <div id="question">กดปุ่มเพื่อเริ่มเล่น</div>
+      <div id="choices"></div>
+      <div id="feedback"></div>
+      <button onclick="newQuestion()">เริ่มคำถาม / ข้อต่อไป</button>
+    </div>
   </main>
 
+  <footer>Arabic Career AR Flashcard</footer>
+
   <script>
-    function speak(text, lang) {
-      if (!('speechSynthesis' in window)) {
-        alert('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน กรุณาลอง Safari หรือ Chrome รุ่นล่าสุด');
+    const jobs = [
+      ["مُعَلِّمٌ", "Guru", "ครู"],
+      ["طَبِيبٌ", "Doktor", "หมอ"],
+      ["مُهَنْدِسٌ", "Jurutera", "วิศวกร"],
+      ["شُرْطِيٌّ", "Polis", "ตำรวจ"],
+      ["طَيَّارٌ", "Juruterbang", "นักบิน"],
+      ["مُعَلِّمَةُ رَوْضَةِ الْأَطْفَالِ", "Guru tadika", "ครูอนุบาล"],
+      ["مُمَرِّضَةٌ", "Jururawat", "พยาบาล"],
+      ["صَحَفِيٌّ", "Wartawan", "นักข่าว"],
+      ["بَائِعٌ", "Penjual", "พ่อค้า/แม่ค้า"],
+      ["طَبَّاخٌ", "Tukang masak", "พ่อครัว"],
+      ["سَائِقٌ", "Pemandu", "คนขับรถ"],
+      ["مُعَلِّمَةٌ", "Guru perempuan", "ครูผู้หญิง"],
+      ["مُحَامٍ", "Peguam", "ทนายความ"],
+      ["جُنْدِيٌّ", "Askar", "ทหาร"],
+      ["رَجُلُ إِطْفَاءٍ", "Ahli bomba", "นักดับเพลิง"],
+      ["مُزَارِعٌ", "Petani", "เกษตรกร"],
+      ["صَيَّادٌ", "Nelayan", "ชาวประมง"],
+      ["حَارِسُ الْجَمَارِكِ", "Pegawai kastam", "เจ้าหน้าที่ศุลกากร"],
+      ["عَامِلُ بِنَاءٍ", "Pekerja binaan", "คนงานก่อสร้าง"],
+      ["بَحَّارٌ", "Kelasi", "กะลาสี"]
+    ];
+
+    let currentJob = null;
+    let correctAnswer = null;
+
+    const statusBox = document.getElementById("status");
+    const sceneEl = document.querySelector("a-scene");
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const system = sceneEl.systems["mindar-image-system"];
+      if (system) {
+        statusBox.textContent = "สถานะ: กำลังเปิดกล้อง...";
+        system.start();
+      } else {
+        statusBox.textContent = "กำลังโหลดระบบ กรุณารอสักครู่แล้วลองใหม่";
+      }
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      const system = sceneEl.systems["mindar-image-system"];
+      if (system) system.stop();
+      statusBox.textContent = "สถานะ: หยุดสแกนแล้ว";
+    });
+
+    function showJob(index) {
+      currentJob = jobs[index];
+      document.getElementById("thai").textContent = currentJob[2];
+      document.getElementById("arabic").textContent = currentJob[0];
+      document.getElementById("malay").textContent = currentJob[1];
+      statusBox.textContent = "พบภาพแล้ว: " + currentJob[2];
+    }
+
+    document.querySelectorAll("[mindar-image-target]").forEach((target, index) => {
+      target.addEventListener("targetFound", () => showJob(index));
+      target.addEventListener("targetLost", () => {
+        statusBox.textContent = "สถานะ: ไม่พบบัตรภาพ กรุณาส่องบัตรอีกครั้ง";
+      });
+    });
+
+    function speakArabic() {
+      if (!currentJob) return;
+      speak(currentJob[0], "ar-SA");
+    }
+
+    function speakMalay() {
+      if (!currentJob) return;
+      speak(currentJob[1], "ms-MY");
+    }
+
+    function speak(words, language) {
+      if (!("speechSynthesis" in window)) {
+        alert("อุปกรณ์นี้ไม่รองรับการอ่านออกเสียง");
         return;
       }
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = lang;
-      utterance.rate = 0.82;
+      const utterance = new SpeechSynthesisUtterance(words);
+      utterance.lang = language;
+      utterance.rate = 0.8;
       window.speechSynthesis.speak(utterance);
     }
-    function answer(correct) {
-      const feedback = document.getElementById('feedback');
-      feedback.textContent = correct ? 'เก่งมาก! ตอบถูกต้อง ⭐' : 'ลองอีกครั้งนะคะ';
-      feedback.style.color = correct ? '#187344' : '#b34b37';
+
+    function newQuestion() {
+      const correctIndex = Math.floor(Math.random() * jobs.length);
+      correctAnswer = jobs[correctIndex];
+
+      document.getElementById("question").textContent =
+        "คำว่า " + correctAnswer[0] + " หมายถึงอาชีพใด?";
+
+      const wrongJobs = jobs.filter((job, i) => i !== correctIndex);
+      wrongJobs.sort(() => Math.random() - 0.5);
+
+      const choices = [correctAnswer, wrongJobs[0], wrongJobs[1]];
+      choices.sort(() => Math.random() - 0.5);
+
+      const choicesBox = document.getElementById("choices");
+      choicesBox.innerHTML = "";
+      document.getElementById("feedback").textContent = "";
+
+      choices.forEach(job => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = job[2];
+        btn.addEventListener("click", () => {
+          const feedback = document.getElementById("feedback");
+          if (job === correctAnswer) {
+            feedback.textContent = "เก่งมาก! ตอบถูกต้อง 🎉";
+            feedback.style.color = "green";
+          } else {
+            feedback.textContent = "ลองอีกครั้งนะคะ 😊";
+            feedback.style.color = "red";
+          }
+        });
+        choicesBox.appendChild(btn);
+      });
     }
-    const scene = document.querySelector('a-scene');
-    scene.addEventListener('arReady', () => {
-      document.getElementById('status').textContent = 'พร้อมแล้ว! นำบัตรคำครูมาส่องหน้ากล้อง';
-    });
-    scene.addEventListener('arError', () => {
-      document.getElementById('status').textContent = 'เปิด AR ไม่สำเร็จ กรุณาตรวจสอบการอนุญาตกล้องและเปิดผ่าน HTTPS';
-    });
-    document.addEventListener('DOMContentLoaded', () => {
-      const target = document.querySelector('[mindar-image-target]');
-      target.addEventListener('targetFound', () => {
-        document.getElementById('status').textContent = 'พบภาพบัตรคำแล้ว! 🎉';
-      });
-      target.addEventListener('targetLost', () => {
-        document.getElementById('status').textContent = 'ยังไม่พบบัตรคำ ลองขยับกล้องช้า ๆ';
-      });
-    });
   </script>
 </body>
 </html>
